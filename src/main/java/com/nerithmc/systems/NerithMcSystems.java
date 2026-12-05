@@ -61,19 +61,19 @@ public final class NerithMcSystems extends JavaPlugin implements Listener, Comma
         }
     }
 
-    // ---------- 2) Kill / die titles (title + subtitle) ----------
+    // ---------- 2) Kill / die titles (⚔ للقاتل - ☠ للمقتول) ----------
     @EventHandler
     public void onDeath(PlayerDeathEvent e) {
         Player victim = e.getEntity();
         Player killer = victim.getKiller();
         if (killer == null || killer.equals(victim)) return;
 
-        String killTitle = getConfig().getString("kill-title", "&a&lKILL");
-        String dieTitle = getConfig().getString("die-title", "&c&lYOU DIED");
+        String killTitle = getConfig().getString("kill-title", "&c&l⚔");
+        String dieTitle = getConfig().getString("die-title", "&4&l☠");
 
-        String killText = getConfig().getString("kill-message", "&aYou Killed %Player%")
+        String killText = getConfig().getString("kill-message", "&aYou Killed &f%Player%")
                 .replace("%Player%", victim.getName());
-        String dieText = getConfig().getString("die-message", "&cYou were killed by %Player%")
+        String dieText = getConfig().getString("die-message", "&cYou were killed by &f%Player%")
                 .replace("%Player%", killer.getName());
 
         showTitle(killer, color(killTitle), color(killText));
